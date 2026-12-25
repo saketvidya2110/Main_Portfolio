@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Scrapbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+}
+
+.container {
+  width: 900px;
+  height: 600px;
+  position: relative;
+}
+
+/* Page Base Styling */
+.page {
+  background-color: #f7eecf; /* Aged vintage paper color */
+  background-image: radial-gradient(#e0d1ab 1px, transparent 0);
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* Spiral Spine Texture Effect */
+.page-left::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 25px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 15px,
+    #333 15px,
+    #333 20px
+  );
+}
+
+/* Paper Texture & Grain Overlay */
+.texture-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.25;
+  pointer-events: none;
+  background: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+}
+
+/* Scrapbook Elements & Typography */
+.title {
+  font-family: 'Impact', fantasy;
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  color: #2b2b2b;
+  text-shadow: 2px 2px 0px #fff;
+  margin-top: 100px;
+  text-align: center;
+}
+
+.quote-tape {
+  background: #fbf5df;
+  border: 1px dashed #d3c49a;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #333;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  transform: rotate(-2deg);
+  display: inline-block;
+  margin: 20px;
+}
+
+/* Sticker Elements */
+.sticker {
+  position: absolute;
+  font-size: 2.5rem;
+  filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.2));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.sticker:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.cherry { top: 40px; right: 80px; }
+.camera { bottom: 120px; left: 60px; }
+.moon { top: 30px; left: 40px; }
+.butterfly { bottom: 40px; left: 30px; }
+.hamster { bottom: 20px; right: 40px; }
+.cat { top: 80px; left: 30px; }
+.disco { bottom: 60px; left: 50px; }
+
+/* Photos and Frames */
+.polaroid {
+  background: white;
+  padding: 10px 10px 25px 10px;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.15);
+  transform: rotate(3deg);
+  width: 160px;
+  margin: 20px auto;
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  // Initialize StPageFlip book animation library
+  const pageFlip = new St.PageFlip(
+    document.getElementById('book'),
+    {
+      width: 450, // Single page width
+      height: 600, // Single page height
+      size: 'fixed',
+      minWidth: 300,
+      maxWidth: 600,
+      minHeight: 400,
+      maxHeight: 800,
+      maxShadowOpacity: 0.5, // Authentic shadow depth on page curl
+      showCover: true,
+      mobileScrollSupport: false
+    }
+  );
+
+  // Load pages into the engine
+  pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+});
+</script>
+
+<body>
+
+  <div class="container">
+    <div id="book">
+      
+      <!-- Cover Page -->
+      <div class="page cover-page">
+        <div class="texture-overlay"></div>
+        <div class="cover-content">
+          <div class="sticker cherry">🍒</div>
+          <div class="sticker camera">📷</div>
+          <div class="sticker moon">🌕</div>
+          <h1 class="title">SKETCHBOOK</h1>
+          <div class="sticker lips">💋</div>
+        </div>
+      </div>
+
+      <!-- Page 1 -->
+      <div class="page page-left">
+        <div class="texture-overlay"></div>
+        <div class="quote-tape">
+          "You are the stars in my dark and cold nights—shining and unwavering."
+        </div>
+        <div class="photo-frame polaroid">
+          <img src="https://picsum.photos/200/200?random=1" alt="Memory">
+        </div>
+        <div class="sticker butterfly">🦋</div>
+        <div class="sticker hamster">🐹</div>
+      </div>
+
+      <!-- Page 2 -->
+      <div class="page page-right">
+        <div class="texture-overlay"></div>
+        <div class="quote-tape">
+          "may the flowers remind us why the rain was so necessary"
+        </div>
+        <div class="sticker cat">🐱</div>
+        <div class="sticker disco">🪩</div>
+        <div class="film-strip">
+          <img src="https://picsum.photos/100/100?random=2" alt="Frame 1">
+          <img src="https://picsum.photos/100/100?random=3" alt="Frame 2">
+        </div>
+      </div>
+
+      <!-- Page 3 -->
+      <div class="page page-left">
+        <div class="texture-overlay"></div>
+        <div class="quote-tape">
+          "I don't wanna keep secrets just to keep you"
+        </div>
+        <div class="sticker kitten">🐱</div>
+        <div class="sticker disco">🪩</div>
+      </div>
+
+      <!-- Page 4 -->
+      <div class="page page-right">
+        <div class="texture-overlay"></div>
+        <div class="quote-tape">
+          "I MISS YOU"
+        </div>
+        <div class="sticker bouquet">💐</div>
+      </div>
+
+      <!-- Back Cover -->
+      <div class="page cover-page">
+        <div class="texture-overlay"></div>
+        <div class="cover-content">
+          <div class="sticker vinyl">💿</div>
+          <div class="quote-tape">"darling, you'll be okay"</div>
+          <div class="sticker ticket">🎟️</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Page Flip Library -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

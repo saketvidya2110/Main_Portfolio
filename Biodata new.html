@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parul University</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #e9e9e9;
+    color: #222;
+  }
+  .wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ccc;
+  }
+
+  /* Header */
+  header {
+    background: #f5f1e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    border-bottom: 1px solid #ddd;
+  }
+  .logo-block { display: flex; align-items: center; gap: 12px; width: 220px; }
+  .logo-circle {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: #12305c; color: gold; display: flex;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 9px; font-weight: bold; border: 3px solid gold;
+  }
+  .title-block { text-align: center; flex: 1; }
+  .title-block h1 { margin: 0; letter-spacing: 6px; color: #12305c; font-size: 34px; }
+  .title-block .tagline { color: #888; letter-spacing: 2px; margin-top: 4px; }
+  .title-block .building { font-style: italic; color: #555; margin-top: 4px; }
+  .quote-block { width: 260px; font-style: italic; font-size: 13px; text-align: right; color: #333; }
+  .quote-block .author { display: block; margin-top: 6px; font-style: normal; font-weight: bold; }
+
+  /* Nav */
+  nav {
+    background: #14294f;
+    display: flex;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 26px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  nav a.active { background: #2f7fd6; }
+  nav a:hover:not(.active) { background: #1c3a6e; }
+
+  /* Grid layout */
+  .row {
+    display: grid;
+    gap: 14px;
+    padding: 14px;
+  }
+  .row1 { grid-template-columns: 1.4fr 1.4fr 1fr; }
+  .row2 { grid-template-columns: 1.4fr 1fr; }
+  .row3 { grid-template-columns: 1fr 1fr 1fr; }
+  .row4 { grid-template-columns: 1.6fr 1.3fr 1fr; }
+
+  .card {
+    border-radius: 6px;
+    padding: 18px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .card h2 {
+    margin: 0 0 12px 0;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #222;
+  }
+  .card h3 { font-size: 14px; margin: 10px 0 6px; }
+
+  .about { background: #dceaf7; }
+  .profile { background: #fbdde8; }
+  .quicklinks { background: #d9f2df; }
+  .courses { background: #e6ddf5; }
+  .timetable { background: #fdf3d6; }
+  .achievements { background: #d7f0da; }
+  .multimedia { background: #dceaf7; }
+  .inspiration { background: #f1ddf5; }
+  .contact { background: #fbe3d3; }
+  .address { background: #d9f2df; }
+
+  .highlight { background: #fff59d; padding: 1px 4px; }
+  .strike { text-decoration: line-through; }
+  hr.thin { border: none; border-top: 1px solid #b9c9d6; margin: 12px 0; }
+  .quote-italic { font-style: italic; color: #444; margin-top: 10px; }
+
+  .profile-content { display: flex; gap: 14px; }
+  .profile-img { text-align: center; }
+  .profile-img img {
+    width: 140px; height: 170px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;
+  }
+  .profile-img figcaption { font-size: 12px; color: #555; margin-top: 4px; }
+  .profile-details table { border-collapse: collapse; font-size: 14px; }
+  .profile-details td { padding: 4px 6px 4px 0; vertical-align: top; }
+  .profile-details td.label { font-weight: bold; white-space: nowrap; }
+  .profile-quote { text-align: center; font-style: italic; margin-top: 14px; color: #444; }
+
+  .quicklinks ul { list-style: none; padding: 0; margin: 0; }
+  .quicklinks li { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .quicklinks a { color: #073976; text-decoration: none; }
+  .quicklinks a:hover { text-decoration: underline; }
+
+  .courses-columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .courses-columns ol, .courses-columns ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .courses-columns li { margin-bottom: 6px; }
+
+  table.timetable-table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  table.timetable-table th, table.timetable-table td {
+    border: 1px solid #cbb; padding: 6px 8px; text-align: center;
+  }
+  table.timetable-table th { background: #2f7fd6; color: #fff; }
+  table.timetable-table td.day { background: #eef4fb; font-weight: bold; }
+  .timetable-caption { text-align: center; font-weight: bold; margin-bottom: 6px; }
+
+  blockquote.card-quote {
+    border-left: 3px solid #888; margin: 0 0 10px 0; padding-left: 10px; font-style: italic; color: #333;
+  }
+  blockquote.card-quote .author { display: block; text-align: right; font-style: normal; }
+
+  .media-block { margin-bottom: 14px; }
+  .media-block h4 { margin: 0 0 6px; font-size: 13px; }
+  .fake-player {
+    background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 12px; color: #555;
+  }
+  .fake-video {
+    background: #333; height: 90px; border-radius: 4px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .map-box { background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 12px; }
+  .map-img { background: #cde0d0; height: 90px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
+
+  form label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
+  form .field { margin-bottom: 10px; }
+  form input[type=text], form input[type=email], form input[type=password], form input[type=tel], form input[type=date], form textarea {
+    width: 100%; padding: 7px; border: 1px solid #bbb; border-radius: 4px; font-size: 13px;
+  }
+  .form-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .radio-row label, .checkbox-row label { display: inline-flex; align-items: center; gap: 4px; font-weight: normal; margin-right: 12px; }
+  select { width: 100%; padding: 7px; border: 1px solid #bbb; border-radius: 4px; font-size: 13px; }
+  .form-actions button {
+    padding: 8px 22px; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; margin-right: 10px;
+  }
+  .btn-submit { background: #2f7fd6; color: #fff; }
+  .btn-reset { background: #777; color: #fff; }
+
+  .address p { margin: 4px 0; font-size: 14px; }
+  .social-icons { display: flex; gap: 10px; margin-top: 10px; }
+  .social-icons span {
+    width: 30px; height: 30px; border-radius: 50%; background: #14294f; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .more-info {
+    margin-top: 14px; background: #fff; border-radius: 4px; padding: 10px; font-size: 13px; border: 1px solid #ccc;
+  }
+
+  footer {
+    background: #14294f; color: #ddd; text-align: center; padding: 14px; font-size: 13px;
+  }
+  footer a { color: #9ecbff; text-decoration: none; margin: 0 6px; }
+  footer .tagline { margin-top: 6px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+            <td>
+        <img src="C:\Users\saket\Downloads\354e41b970004cac05cbe77bbc681ad8-Photoroom.png" width="110px" height="70px";>
+        </td>
+    <div class="title-block">
+      <h1>PARUL UNIVERSITY</h1>
+      <div class="tagline">Learn &nbsp;|&nbsp; Innovate &nbsp;|&nbsp; Transform</div>
+      <div class="building">Building a Better Tomorrow</div>
+    </div>
+    <div class="quote-block">
+      "Education is the most powerful weapon which you can use to change the world."
+      <span class="author"> — Nelson Mandela</span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="active">🏠 Home</a>
+    <a href="#">ℹ️ About</a>
+    <a href="#">📖 Courses</a>
+    <a href="#">📅 Timetable</a>
+    <a href="#">🖼️ Gallery</a>
+    <a href="#">✉️ Contact</a>
+  </nav>
+
+  <!-- ROW 1: About / Student Profile / Quick Links -->
+  <div class="row row1">
+    <div class="card about">
+      <h2>🏠 About Parul University</h2>
+      <p><strong>Parul University</strong> is a leading educational institution committed to providing
+      <strong>quality education</strong>, fostering <em>research and innovation</em>, and creating globally
+      competent professionals. We believe in <span class="highlight">learning beyond boundaries</span> and
+      empowering students to build a better future.</p>
+      <p>Our motto is to <span class="strike">Learn, Innovate and Transform</span> through knowledge, skills
+      and values.</p>
+      <hr class="thin">
+      <p class="quote-italic">Knowledge today, a better tomorrow!</p>
+    </div>
+
+    <div class="card profile">
+      <h2>👤 Student Profile</h2>
+      <div class="profile-content">
+        <figure class="profile-img">
+          <img src="C:\Users\saket\OneDrive\Documents\Docoment\MY DOCOMENT\DSC_0403.JPG" alt="Student photo">
+          <figcaption><b>Figure: B.Tech Student</b></figcaption>
+        </figure>
+        <div class="profile-details">
+          <table>
+            <tr><td class="label">Name</td><td>: Saket Vidya</td></tr>
+            <tr><td class="label">Enrollment No.</td><td>: 26UG037018</td></tr>
+            <tr><td class="label">Department</td><td>: B.tech IEP (Quickheal)</td></tr>
+            <tr><td class="label">Semester</td><td>: 1st Semester</td></tr>
+            <tr><td class="label">Email</td><td>: saketvidya188@gmail.com</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="profile-quote">"Dream &nbsp;·&nbsp; Learn &nbsp;·&nbsp; Achieve"</p>
+    </div>
+
+    <div class="card quicklinks">
+      <h2>🔗 Quick Links</h2>
+      <ul>
+        <li>🔗 <a href="#">Parul University (Official Website) ↗</a></li>
+        <li> G <a href="#">Google ↗</a></li>
+        <li>⚓ <a href="#">Go to Courses Section</a></li>
+        <li>🖥️ <a href="#">Go to Contact Form</a></li>
+        <li>✉️ <a href="#">admission@paruluniversity.ac.in</a></li>
+        <li>📞 <a href="#">+91 0265 123 4567</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ROW 2: Courses / Timetable -->
+  <div class="row row2">
+    <div class="card courses">
+      <h2>🎓 Courses Offered</h2>
+      <div class="courses-columns">
+        <div>
+          <h3>Core Subjects (Ordered List)</h3>
+          <ol>
+            <li>Web Designing</li>
+            <li>Database Management System</li>
+            <li>Programming in Python</li>
+            <li>Mobile App Development</li>
+            <li>Data Structures &amp; Algorithms</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Skills You Will Develop (Unordered List)</h3>
+          <ul>
+            <li>Problem Solving</li>
+            <li>Analytical Thinking</li>
+            <li>Team Work</li>
+            <li>Communication Skills</li>
+            <li>Creativity &amp; Innovation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Course Categories (Description List)</h3>
+          <p><strong>UG</strong><br>Under Graduate Programs</p>
+          <p><strong>PG</strong><br>Post Graduate Programs</p>
+          <p><strong>Ph.D.</strong><br>Doctoral Research Programs</p>
+          <p><strong>CEP</strong><br>Certificate &amp; Executive Programs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card timetable">
+      <h2>📅 Class Time Table</h2>
+      <div class="timetable-caption">B.Tech CSE - Semester V (Time Table)</div>
+      <table class="timetable-table">
+        <tr>
+          <th>Day</th><th>9:00 - 10:00</th><th>10:00 - 11:00</th><th>11:00 - 12:00</th><th>12:00 - 1:00</th><th>2:00 - 4:00</th>
+        </tr>
+        <tr><td class="day">Monday</td><td>Web Design</td><td>DBMS</td><td>Python</td><td>Theory</td><td rowspan="4">Lab<br>(HTML / DBMS)</td></tr>
+        <tr><td class="day">Tuesday</td><td>Python</td><td>Web Design</td><td>DSA</td><td>Elective</td></tr>
+        <tr><td class="day">Wednesday</td><td>DBMS</td><td>DSA</td><td>Web Design</td><td>Python</td></tr>
+        <tr><td class="day">Thursday</td><td>Elective</td><td>Python</td><td>DBMS</td><td>Web Design</td></tr>
+        <tr><td class="day">Friday</td><td>DSA</td><td colspan="4">Seminar / Project Work</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ROW 3: Achievements / Multimedia / Inspiration -->
+  <div class="row row3">
+    <div class="card achievements">
+      <h2>🏆 Achievements</h2>
+      <blockquote class="card-quote">
+        "The future belongs to those who believe in the beauty of their dreams."
+        <span class="author">— Eleanor Roosevelt</span>
+      </blockquote>
+      <p>Our students have won several awards in hackathons,
+         coding competitions and research projects.</p>
+      <p>PU is ranked among the top universities <a href="#">(NIRF Ranking Framework)</a>.</p>
+    </div>
+
+    <div class="card multimedia">
+      <h2>▶️ Multimedia</h2>
+      <div class="media-block">
+        <h4>Audio</h4>
+        <div class="fake-player">▶ 0:00 / 0:30 ▬▬▬▬▬▬▬▬▬▬ 🔊 ⋮</div>
+        <p style="font-size:12px;color:#555;margin:4px 0 0;">Listen to our university theme.</p>
+      </div>
+      <div class="media-block">
+        <h4>Video</h4>
+        <div class="fake-video">▶</div>
+        <p style="font-size:12px;color:#555;margin:4px 0 0;">Campus Tour Video</p>
+      </div>
+      <div class="media-block">
+        <h4>Location (Google Map)</h4>
+        <div class="map-box">
+          <strong>Parul University</strong><br>
+          <a href="#">View larger map</a>
+          <div class="map-img">📍 Map</div>
+          <div style="font-size:11px;color:#777;margin-top:4px;">Map data ©2024 &nbsp; Terms &nbsp; Report a map error</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card inspiration">
+      <h2>💡 Inspiration</h2>
+      <blockquote class="card-quote">
+        "Learning never exhausts the mind."
+        <span class="author">— Leonardo da Vinci</span>
+      </blockquote>
+      <h3>Famous Quote</h3>
+      <p><q>The best way to predict the future is to create it.</q><br>— Abraham Lincoln</p>
+    </div>
+  </div>
+
+  <!-- ROW 4: Contact Form / Additional Details / Address -->
+  <div class="row row4">
+    <div class="card contact">
+      <h2>📝 Contact / Registration Form</h2>
+      <form>
+        <h3>Personal Information</h3>
+        <div class="field">
+          <label>Full Name:</label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+        <div class="field">
+          <label>Email Address:</label>
+          <input type="email" placeholder="example@paruluniversity.ac.in">
+        </div>
+        <div class="field">
+          <label>Password:</label>
+          <input type="password" placeholder="Enter password">
+        </div>
+        <div class="field">
+          <label>Phone Number:</label>
+          <input type="tel" placeholder="Enter 10 digit number">
+        </div>
+        <div class="field">
+          <label>Date of Birth:</label>
+          <input type="date">
+        </div>
+      </form>
+    </div>
+
+    <div class="card contact" style="background:#fbe3d3;">
+      <h2 style="visibility:hidden;height:0;margin:0;">.</h2>
+      <h3 style="margin-top:0;">Additional Details</h3>
+      <div class="field">
+        <label>Gender:</label>
+        <div class="radio-row">
+          <label><input type="radio" name="gender"> Male</label>
+          <label><input type="radio" name="gender"> Female</label>
+          <label><input type="radio" name="gender"> Other</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Department:</label>
+        <select>
+          <option>-- Select Department --</option>
+          <option>Computer Science and Engineering</option>
+          <option>Mechanical Engineering</option>
+          <option>Civil Engineering</option>
+          <option>Electrical Engineering</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Skills:</label>
+        <div class="checkbox-row">
+          <label><input type="checkbox"> HTML</label>
+          <label><input type="checkbox"> CSS</label>
+          <label><input type="checkbox"> JavaScript</label>
+          <label><input type="checkbox"> Python</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Message:</label>
+        <textarea rows="3" placeholder="Write your message here..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="card address">
+      <h2>📍 Address</h2>
+      <p><strong>Parul University</strong></p>
+      <p>P.O. Limda, Tal. Waghodia,<br>Vadodara - 391760, Gujarat, India</p>
+      <p>✉️ <a href="mailto:info@paruluniversity.ac.in">info@paruluniversity.ac.in</a></p>
+      <p>📞 +91 0265 123 4567</p>
+      <div class="social-icons">
+        <span>f</span><span>ig</span><span>▶</span><span>in</span>
+      </div>
+      <div class="more-info">
+        <strong>▼ More Information</strong><br>
+        Click here to know more about our campus, placements, and student life.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Parul University. All Rights Reserved. &nbsp;|&nbsp;
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Terms &amp; Conditions</a> |
+    Follow us: <a href="#">f</a> <a href="#">ig</a> <a href="#">yt</a> <a href="#">in</a>
+    <div class="tagline">Education Today for a Better Tomorrow</div>
+  </footer>
+
+</div>
+</body>
+</html>

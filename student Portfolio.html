@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portfolio</title>
+
+    
+</head>
+<style>
+     body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f8;
+            margin: 0;
+            padding: 0;
+        }
+
+         /* Header */
+        header {
+            background-color: #3c3b3b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+
+         header h1 {
+            margin: 0;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #0c202a;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: rgb(8, 235, 235);
+
+        }
+
+         /* Main Content */
+        section {
+            background-color: rgb(228, 255, 229);
+            width: 85%;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* Profile Image */
+        .profile {
+            text-align: center;
+        }
+
+        .profile img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #333;
+        }
+
+        .hobby-images {
+            text-align: center;
+        }
+
+        .hobby-images img {
+            width: 200px;
+            height: 130px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+         /* Lists */
+        li {
+            margin: 8px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dde495;
+        }
+
+        /* Form */
+        form {
+            width: 80%;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        } 
+         button {
+            padding: 12px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit {
+            background-color: green;
+            color: white;
+        }
+
+        .reset {
+            background-color: red;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: rgb(74, 111, 121);
+            margin: 10px;
+        }
+    </style>
+
+
+</style>
+    
+<body>
+
+    <!-- HEADER -->
+    <header id="home">
+        <h1>Parul University</h1>
+        <p>Student Portfolio</p>
+        <p><b>Student Name:</b> Saket Vidya</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">🏠Home</a>
+        <a href="#about">ℹ️About</a>
+        <a href="#skills">💡Skills</a>
+        <a href="#timetable">📅Timetable</a>
+        <a href="#registration">📋Registration</a>
+        <a href="#contact">✉️Contact</a>
+    </nav>
+
+
+    <!-- PROFILE -->
+    <section class="profile">
+        <h2>My Profile</h2>
+
+        <img 
+            src="DSC_0403.JPG"
+            alt="Student Profile Photo"
+            width="100"
+            height="110"
+        >
+
+        <h3>Saket Vidya</h3>
+        <p>Bachelor of Technology</p>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            Hello! My name is <b>Saket Vidya</b>.
+            I am a <i>B.tech student</i> at
+            <u>Parul University</u>.
+        </p>
+
+        <p>
+            I am interested in <b>Web Development</b>,
+            programming and database management.
+            My goal is to become a professional
+            <i>Full Stack Developer</i>.
+        </p>
+
+        <p>
+            I enjoy learning new technologies and
+            creating useful websites.
+        </p>
+
+    </section>
+
+
+    <!-- HOBBIES / IMAGES -->
+    <section>
+
+        <h2>My Hobbies</h2>
+
+        
+        <!-- <div class="hobby-images">
+        <ul style="list-style-type: none; padding: 0; text-align: left;">
+            <li>
+                📖 Reading
+            </li>
+            <li>
+                👨🏻‍💻 Coding
+            </li>
+            <li>
+                🏒 Cricket
+            </li>
+        </ul>
+            
+        </div> -->
+
+        <p style=" text-align: center; font-size: 19px;">
+            📖Reading         👨🏻‍💻Coding           🏒Cricket
+        </p>
+ 
+    </section>
+    
+
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <h2>My Skills</h2>
+
+        <h3>Technical Skills</h3>
+
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>Database Management</li>
+        </ul>
+
+
+        <h3>My Hobbies</h3>
+
+        <ol>
+            <li>Reading Books</li>
+            <li>Playing Cricket</li>
+            <li>Coding</li>
+            <li>Photography</li>
+        </ol>
+
+
+        <h3>Web Development Skills</h3>
+
+        <ul>
+            <li>
+                Frontend
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </li>
+
+            <li>
+                Backend
+                <ul>
+                    <li>Python</li>
+                    <li>Java</li>
+                </ul>
+            </li>
+
+            <li>
+                Database
+                <ul>
+                    <li>MySQL</li>
+                    <li>MongoDB</li>
+                </ul>
+            </li>
+        </ul>
+
+    </section>
+
+
+    <!-- TIMETABLE -->
+    <section id="timetable">
+
+        <h2>College Timetable</h2>
+
+        <table border="1" cellpadding="10" cellspacing="0">
+
+            <tr>
+                <th rowspan="2">Day</th>
+                <th colspan="3">Morning</th>
+                <th rowspan="2">Lunch</th>
+                <th colspan="2">Afternoon</th>
+            </tr>
+
+            <tr>
+                <th>9-10</th>
+                <th>10-11</th>
+                <th>11-12</th>
+                <th>2-3</th>
+                <th>3-4</th>
+            </tr>
+
+            <tr>
+                <td>Monday</td>
+                <td>HTML</td>
+                <td>CSS</td>
+                <td>Java</td>
+                <td rowspan="3">Break</td>
+                <td>DBMS</td>
+                <td>Maths</td>
+            </tr>
+
+            <tr>
+                <td>Tuesday</td>
+                <td>CSS</td>
+                <td>Python</td>
+                <td>HTML</td>
+                <td>Java</td>
+                <td>DBMS</td>
+            </tr>
+
+            <tr>
+                <td>Wednesday</td>
+                <td>Maths</td>
+                <td>HTML</td>
+                <td>CSS</td>
+                <td>Python</td>
+                <td>Java</td>
+            </tr>
+
+            <tr>
+                <td>Thursday</td>
+                <td colspan="2">Practical</td>
+                <td>DBMS</td>
+                <td>Break</td>
+                <td colspan="2">Web Development Lab</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+    <section id="registration">
+
+        <h2>Student Registration Form</h2>
+
+        <form>
+
+            <!-- Name -->
+            <label for="name">Full Name:</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <!-- Email -->
+            <label for="email">Email:</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <!-- Password -->
+            <label for="password">Password:</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+
+            <!-- Date -->
+            <label for="dob">Date of Birth:</label>
+
+            <input
+                type="date"
+                id="dob"
+                name="dob"
+            >
+
+
+            <!-- Gender -->
+            <label>Gender:</label>
+
+            <input
+                type="radio"
+                name="gender"
+                value="male"
+            > Male
+
+            <input
+                type="radio"
+                name="gender"
+                value="female"
+            > Female
+
+            <input
+                type="radio"
+                name="gender"
+                value="other"
+            > Other
+
+
+            <!-- Skills -->
+            <label>Skills:</label>
+
+            <input
+                type="checkbox"
+                name="skills"
+                value="html"
+            > HTML
+
+            <input
+                type="checkbox"
+                name="skills"
+                value="css"
+            > CSS
+
+            <input
+                type="checkbox"
+                name="skills"
+                value="java"
+            > Java
+
+            <input
+                type="checkbox"
+                name="skills"
+                value="python"
+            > Python
+
+
+            <!-- City -->
+            <label for="city">City:</label>
+
+            <select id="city" name="city">
+
+                <option value="">-- Select City --</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+                                
+            </select>
+
+
+            <!-- Address -->
+            <label for="address">Address:</label>
+
+            <textarea
+                id="address"
+                name="address"
+                rows="5"
+                placeholder="Enter your address"
+            ></textarea>
+
+
+            <!-- File Upload -->
+            <label for="photo">Upload Photo:</label>
+
+            <input
+                type="file"
+                id="photo"
+                name="photo"
+            >
+
+
+            <!-- Buttons -->
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="submit"
+                >
+                    Submit
+                </button>
+
+                <button
+                    type="reset"
+                    class="reset"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>
+            You can contact me using the following links:
+        </p>
+
+        <a
+            href="mailto:saketvidya188@gmail.com"
+        >
+            Send Email
+        </a>
+
+        <br><br>
+
+        <a
+            href="https://www.google.com"
+            target="_blank"
+        >
+            Visit Google
+        </a>
+
+        <br><br>
+
+        <a href="#home">
+            Back to Top
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 Saket Vidya | Parul University | All Rights Reserved
+        </p>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <li>📞 <a href="#">+91 0265 123 4567</a></li>
+
+
+    </footer>
+
+</body>
+</html>

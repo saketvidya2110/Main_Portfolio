@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saket Vidya | Personal Portfolio</title>
+
+  <!-- Q12: External CSS Link -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Q12: Internal CSS -->
+  <style>
+    /* Q6: Tag, Class (.className), and ID (#idName) Selectors */
+    h1 {
+      letter-spacing: 0.5px;
+    }
+
+    .highlight-badge {
+      display: inline-block;
+      color: #ffffff;
+      background-color: #2563eb;
+      padding: 0.4rem 0.9rem;
+      margin-bottom: 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    #top-header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      padding: 2rem 5vw;
+      margin: 0;
+    }
+
+    /* Q10: Responsive Units (%, vw, vh, em, rem) & Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f1f5f9;
+}
+
+/* Q8: Flexbox Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Q8 & Q11: Hover Effect on Navigation Items */
+.nav-links a:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-content {
+  min-height: 36vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.5rem 0 1rem;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  /* Q11: Keyframe Animation */
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #60a5fa;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-3px);
+}
+
+/* Q11: @keyframes Animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(37, 99, 235, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.75);
+  }
+}
+
+/* Q7: Box Model (width, padding, border, margin) */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+
+.box-model-card {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+h2 {
+  color: #0f172a;
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  border-left: 4px solid #2563eb;
+  padding-left: 0.75rem;
+}
+
+/* About Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid #2563eb;
+}
+
+.about-text p {
+  margin-bottom: 1rem;
+  color: #334155;
+}
+
+/* Q3: Styled Table */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+th {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Q9: Responsive Two-Column CSS Grid */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-box,
+.project-item {
+  background-color: #f8fafc;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Q11: Card Hover Effect */
+.project-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
+}
+
+.grid-box ul,
+.grid-box ol {
+  padding-left: 1.4rem;
+  margin-top: 0.75rem;
+}
+
+.grid-box li {
+  margin-bottom: 0.45rem;
+}
+
+.project-item a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Q4: Form Styling */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.radio-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-submit {
+  width: fit-content;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+/* Footer */
+footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+/* Q9 & Q10: Media Queries for Tablet and Mobile */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Q5: Semantic Header & Q8: Flexbox Navigation Bar -->
+  <header id="top-header">
+    <nav class="navbar">
+      <div class="logo">Saket Vidya</div>
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <span class="highlight-badge">Student Portfolio • 2026</span>
+      <h1>Hi, I'm Saket Vidya</h1>
+      <p>
+        Student at <strong>Parul University, Vadodara</strong> | Enrollment No: <strong>2026PU012345</strong>
+      </p>
+      <!-- Q2: Internal & External Hyperlinks -->
+      <div class="hero-links">
+        <a href="#projects" class="btn-primary">View My Projects</a>
+        <a href="https://paruluniversity.ac.in" target="_blank" class="btn-secondary">Parul University Website ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Q5: Semantic Main Container -->
+  <main class="container">
+
+    <!-- Q1 & Q2: About Me (Headings, 3+ Meaningful Paragraphs, Image) -->
+    <section id="about" class="card box-model-card">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <!-- Q2: Image from URL (or replace src with local file like "profile.jpg") -->
+          <img
+            src="https://via.placeholder.com/240x240/2563eb/ffffff?text=Saket+Vidya"
+            alt="Saket Vidya Profile Photo"
+          />
+        </div>
+        <div class="about-text">
+          <p>
+            Hello! My name is Saket Vidya, and I am currently pursuing my undergraduate studies at Parul University in Vadodara, Gujarat. I am passionate about web development, cybersecurity, and building clean, user-friendly digital experiences.
+          </p>
+          <p>
+            Through my coursework and hands-on lab practicals, I have learned how to structure modern websites using semantic HTML5, style layouts responsively with CSS Flexbox and Grid, and enhance interactivity with animations.
+          </p>
+          <p>
+            Beyond academics, I actively explore ethical hacking concepts, participate in campus events, and enjoy collaborating on practical software projects that solve real-world problems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q3: Academic Details Table -->
+    <section id="academics" class="card box-model-card">
+      <h2>Academic Profile</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full Name</td>
+              <td>Saket Vidya</td>
+            </tr>
+            <tr>
+              <td>University / College</td>
+              <td>Parul University, Vadodara</td>
+            </tr>
+            <tr>
+              <td>Enrollment Number</td>
+              <td>2026PU012345</td>
+            </tr>
+            <tr>
+              <td>Academic Year</td>
+              <td>2026</td>
+            </tr>
+            <tr>
+              <td>Core Focus</td>
+              <td>Web Technologies & Cybersecurity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Q3 & Q9: Two-Column CSS Grid for Skills (Ordered & Unordered Lists) -->
+    <section id="skills" class="card box-model-card">
+      <h2>Technical Skills & Workflow</h2>
+      <div class="two-col-grid">
+        <div class="grid-box">
+          <h3>Core Technologies (Unordered List)</h3>
+          <ul>
+            <li>HTML5 & Semantic Web Structure</li>
+            <li>CSS3 (Box Model, Flexbox, CSS Grid)</li>
+            <li>Responsive Web Design & Media Queries</li>
+            <li>CSS Transitions & Keyframe Animations</li>
+            <li>Cybersecurity & Network Fundamentals</li>
+          </ul>
+        </div>
+        <div class="grid-box">
+          <h3>Development Process (Ordered List)</h3>
+          <ol>
+            <li>Plan semantic layout and wireframe structure</li>
+            <li>Write clean, accessible HTML markup</li>
+            <li>Apply modular internal and external CSS rules</li>
+            <li>Test responsiveness across mobile, tablet, and desktop</li>
+            <li>Optimize performance and deploy online</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q9 & Q11: Projects Section (Two-Column Grid + Hover & Keyframe Animation) -->
+    <section id="projects" class="card box-model-card">
+      <h2>Featured Projects</h2>
+      <div class="two-col-grid">
+        <article class="project-item">
+          <h3>1. Responsive Student Portal</h3>
+          <p>
+            Built a multi-section semantic webpage featuring custom tables, registration forms, and responsive grid layouts for university students.
+          </p>
+          <a href="#contact">Request Demo →</a>
+        </article>
+
+        <article class="project-item">
+          <h3>2. CSS Motion & Interactive UI</h3>
+          <p>
+            Designed smooth hover transitions and continuous @keyframes animations including interactive cards and bouncing loaders.
+          </p>
+          <a href="#media">See Media Showcase →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Q13: Audio and Video Multimedia Section -->
+    <section id="media" class="card box-model-card">
+      <h2>Audio & Video Introduction</h2>
+      <div class="two-col-grid">
+        <div class="grid-box">
+          <h3>Audio Intro</h3>
+          <p>Sample audio player with controls and loop:</p>
+          <audio controls loop>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="grid-box">
+          <h3>Project Demo Video</h3>
+          <p>Sample video player with controls, muted autoplay, and loop:</p>
+          <video width="100%" controls autoplay muted loop>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q4: Registration / Contact Form -->
+    <section id="contact" class="card box-model-card">
+      <h2>Connect / Student Registration Form</h2>
+      <form action="#" method="post" class="contact-form">
+        <div class="form-group">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label>Gender:</label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="gender" value="Female" /> Female</label>
+            <label><input type="radio" name="gender" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Purpose of Contact:</label>
+          <select id="topic" name="topic">
+            <option value="project">Project Collaboration</option>
+            <option value="internship">Internship Opportunity</option>
+            <option value="general">General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message here..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Form</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Q5: Semantic Footer -->
+  <footer>
+    <p>&copy; 2026 Saket Vidya | Parul University, Vadodara | Enrollment: 2026PU012345</p>
+    <p><a href="#top-header">Back to Top ↑</a></p>
+  </footer>
+
+</body>
+</html>

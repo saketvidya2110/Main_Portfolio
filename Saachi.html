@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Best Friend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FAF6F2;
+      --card-bg: #FCF9F6;
+      --text-dark: #2B2422;
+      --text-muted: #7C706B;
+      --text-light: #A59792;
+      --accent-rose: #B47B7D;
+      --accent-rose-dark: #9B6466;
+      --accent-rose-light: #C89395;
+      --accent-flap: #A96F71;
+      --tape-color: rgba(226, 211, 198, 0.65);
+      --border-soft: rgba(180, 123, 125, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--bg-paper);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle organic paper grain texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    /* Soft ambient glow */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.7) 0%, rgba(242, 232, 224, 0.45) 100%);
+      z-index: -1;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      width: 100%;
+      max-width: 960px;
+      padding: 40px 24px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 42px;
+    }
+
+    /* ================= SCREEN 1: ENVELOPE ================= */
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 205px;
+      margin: 10px auto 38px;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-rose-dark);
+      border-radius: 4px;
+      box-shadow: 0 22px 45px -12px rgba(74, 48, 49, 0.25),
+                  0 6px 16px -4px rgba(74, 48, 49, 0.12);
+    }
+
+    /* Inner letter peeking out when opened */
+    .envelope-letter-preview {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 170px;
+      background: #FFFDFB;
+      border-radius: 3px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .envelope-letter-preview span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .envelope-wrapper.open .envelope-letter-preview {
+      transform: translateY(-68px);
+    }
+
+    /* Side & bottom folds */
+    .envelope-left {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-rose);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 4px 0 0 4px;
+      z-index: 3;
+    }
+
+    .envelope-right {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-rose);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 0 4px 4px 0;
+      z-index: 3;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-rose-light);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      border-radius: 0 0 4px 4px;
+      z-index: 4;
+      box-shadow: inset 0 -4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-flap);
+      clip-path: polygon(0 0, 50% 56%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 5;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax/Heart Seal */
+    .envelope-heart {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      background: #FCF7F5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      box-shadow: 0 3px 8px rgba(68, 37, 38, 0.22);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      color: var(--accent-rose-dark);
+      font-size: 13px;
+    }
+
+    .envelope-wrapper.open .envelope-heart {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .tap-hint {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      animation: pulseText 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ================= SCREEN 2: LETTERS GRID ================= */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 8px;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 245px;
+      min-height: 205px;
+      background: var(--card-bg);
+      border: 1px solid rgba(215, 200, 190, 0.45);
+      border-radius: 3px;
+      padding: 28px 22px 26px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -10px rgba(62, 48, 43, 0.1),
+                  0 2px 6px rgba(62, 48, 43, 0.04);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .letter-card:nth-child(1) { transform: rotate(-1.2deg); }
+    .letter-card:nth-child(2) { transform: rotate(0.9deg); }
+    .letter-card:nth-child(3) { transform: rotate(-0.8deg); }
+    .letter-card:nth-child(4) { transform: rotate(1.1deg); }
+    .letter-card:nth-child(5) { transform: rotate(-0.9deg); }
+
+    .letter-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02);
+      box-shadow: 0 18px 34px -10px rgba(62, 48, 43, 0.16);
+      z-index: 5;
+    }
+
+    /* Washi tape strip on top of card */
+    .tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 22px;
+      background: var(--tape-color);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      pointer-events: none;
+    }
+
+    .letter-card:nth-child(even) .tape {
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    .card-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      font-size: 13px;
+      color: var(--accent-rose);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .card-read-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 11px;
+      color: var(--accent-rose);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .letter-card.read .card-read-badge {
+      opacity: 1;
+    }
+
+    /* ================= MODAL READER ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 47, 45, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-paper {
+      position: relative;
+      background: #FFFDFB;
+      width: 100%;
+      max-width: 540px;
+      max-height: 84vh;
+      overflow-y: auto;
+      border-radius: 4px;
+      padding: 46px 44px 40px;
+      box-shadow: 0 28px 60px -15px rgba(34, 24, 22, 0.28);
+      text-align: left;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-paper {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom subtle scrollbar inside letter */
+    .modal-paper::-webkit-scrollbar {
+      width: 5px;
+    }
+    .modal-paper::-webkit-scrollbar-thumb {
+      background: rgba(180, 123, 125, 0.3);
+      border-radius: 4px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: var(--text-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(180, 123, 125, 0.1);
+      color: var(--text-dark);
+    }
+
+    .modal-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    /* Polaroid Photo Frame inside Letter */
+    .memory-photo-frame {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto 28px;
+      background: #FFFFFF;
+      padding: 10px 10px 26px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 24px -8px rgba(45, 34, 31, 0.16);
+      transform: rotate(-1.5deg);
+      text-align: center;
+    }
+
+    .memory-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: #EFE7E1;
+    }
+
+    .memory-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .modal-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: #3B322F;
+      margin-bottom: 16px;
+    }
+
+    .modal-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-top: 22px;
+    }
+
+    .final-cta-wrap {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .final-cta-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn-rose {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--accent-rose);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(180, 123, 125, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-rose:hover {
+      background: var(--accent-rose-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(165, 151, 146, 0.45);
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose-dark);
+      background: rgba(180, 123, 125, 0.05);
+    }
+
+    /* ================= SCREEN 3: FINAL PAGE ================= */
+    .final-heart {
+      font-size: 1.7rem;
+      color: var(--accent-rose);
+      margin: 14px 0 22px;
+      animation: heartbeat 2.4s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    .final-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 34px;
+    }
+
+    /* Floating / Rising Tulips at the bottom */
+    .tulip-garden {
+      position: fixed;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 110px;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      padding: 0 4%;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .tulip-garden.visible {
+      opacity: 1;
+    }
+
+    .tulip {
+      font-size: 2.3rem;
+      transform-origin: bottom center;
+      animation: swayTulip 3.6s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+    }
+
+    .tulip:nth-child(even) {
+      font-size: 2rem;
+      animation-duration: 4.2s;
+      animation-delay: -1.2s;
+    }
+
+    .tulip:nth-child(3n) {
+      font-size: 2.5rem;
+      animation-duration: 3.1s;
+      animation-delay: -0.6s;
+    }
+
+    @keyframes swayTulip {
+      0% { transform: rotate(-6deg) translateY(4px); }
+      100% { transform: rotate(6deg) translateY(-2px); }
+    }
+
+    @media (max-width: 600px) {
+      .modal-paper {
+        padding: 36px 24px 30px;
+      }
+      .letter-card {
+        width: 100%;
+        max-width: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: ENVELOPE INTRO -->
+  <section id="screen-envelope" class="screen active">
+    <div class="eyebrow">A Little Something For You</div>
+    <h1>For My <em>Best Friend</em></h1>
+    <p class="subtitle">I wrote you a few little things...</p>
+
+    <div class="envelope-wrapper" id="envelopeBtn" title="Click to open">
+      <div class="envelope">
+        <div class="envelope-letter-preview">
+          <span>Letters For You...</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-heart">♡</div>
+      </div>
+    </div>
+
+    <div class="tap-hint">Tap the envelope to open</div>
+  </section>
+
+  <!-- SCREEN 2: LETTERS GRID -->
+  <section id="screen-letters" class="screen">
+    <div class="eyebrow">Letters Written By Heart</div>
+    <h1>Letters For You</h1>
+    <p class="subtitle">Open them, one by one ♡</p>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- SCREEN 3: FINAL PAGE -->
+  <section id="screen-final" class="screen">
+    <div class="eyebrow">The Last Little Thing</div>
+    <h1>You Are My<br>Bestest Friend Forever</h1>
+    <div class="final-heart">♡</div>
+    <p class="final-sub">Through every silly moment, every laugh and every adventure — I'm glad I have you.</p>
+    <button class="btn-outline" id="readAgainBtn">Read It Again</button>
+  </section>
+
+  <!-- LETTER MODAL -->
+  <div class="modal-overlay" id="letterModal">
+    <div class="modal-paper">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-eyebrow" id="modalEyebrow">Letter 01</div>
+      <h2 class="modal-title" id="modalTitle">A Letter For My Best Friend</h2>
+      <div id="modalPhotoContainer"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TULIPS FOOTER FOR FINAL SCREEN -->
+  <div class="tulip-garden" id="tulipGarden" aria-hidden="true">
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+    <span class="tulip">🌷</span>
+  </div>
+
+  <script>
+    const lettersData = [
+      {
+        id: 1,
+        eyebrow: "Letter 01",
+        icon: "✉",
+        title: "A Letter For My Best Friend",
+        cardDesc: "something I don't say enough",
+        image: null,
+        caption: null,
+        paragraphs: [
+          "Dear bestie,",
+          "I don't think I say this enough, but I'm genuinely so grateful that life gave me a person like you.",
+          "Thank you for listening to all my random stories, laughing at the dumbest things with me and somehow understanding what I'm trying to say even when I don't say it properly.",
+          "You're one of those rare people who can make an ordinary day feel special.",
+          "And honestly, I hope you know how important you are to me."
+        ],
+        signature: "Your forever bestie ♡",
+        isFinalLetter: false
+      },
+      {
+        id: 2,
+        eyebrow: "Letter 02",
+        icon: "♡",
+        title: "Why You're Special",
+        cardDesc: "a few little reasons",
+        image: "photo1.jpg",
+        caption: "Love ♡",
+        paragraphs: [
+          "Because I can be completely myself around you.",
+          "Because you listen to stories I've already told you five times.",
+          "Because you somehow know when I'm not okay.",
+          "Because we can spend hours doing absolutely nothing and still have the best time.",
+          "And because no matter how chaotic life gets, I know our friendship will always mean something special to both of us.",
+          "Some people are simply irreplaceable."
+        ],
+        signature: null,
+        isFinalLetter: false
+      },
+      {
+        id: 3,
+        eyebrow: "Letter 03",
+        icon: "✦",
+        title: "Our Memories",
+        cardDesc: "the moments I'll always keep",
+        image: "photo2.jpg",
+        caption: "Another Little Memory",
+        paragraphs: [
+          "The random conversations.",
+          "The uncontrollable laughing.",
+          "The jokes that make absolutely no sense to anyone else.",
+          "The spontaneous plans.",
+          "The moments when we looked at each other and immediately knew what the other person was thinking.",
+          "Those tiny moments might seem ordinary, but they're some of my favorite memories.",
+          "More memories are waiting for us..."
+        ],
+        signature: null,
+        isFinalLetter: false
+      },
+      {
+        id: 4,
+        eyebrow: "Letter 04",
+        icon: "✿",
+        title: "Our Silly Moments",
+        cardDesc: "between us two only",
+        image: "photo3.jpg",
+        caption: "Our Silly Memory",
+        paragraphs: [
+          "Let's be honest... we're not exactly normal.",
+          "We laugh at things nobody else finds funny.",
+          "We make plans and then completely change them five minutes later.",
+          "And somehow, every chaotic moment with you becomes a memory I wouldn't trade for anything."
+        ],
+        signature: null,
+        isFinalLetter: false
+      },
+      {
+        id: 5,
+        eyebrow: "The Final Letter",
+        icon: "♥",
+        title: "One Last Thing...",
+        cardDesc: "open this one last",
+        image: "photo4.jpg",
+        caption: "Forever us ♡",
+        paragraphs: [
+          "Before you close this little collection, there's one thing I really want you to know.",
+          "No matter how much time passes, how much we grow, or how busy life becomes...",
+          "I hope we never become strangers.",
+          "I hope we keep laughing at the same stupid things.",
+          "I hope we keep making memories.",
+          "And most importantly...",
+          "I hope you always remember that you have a best friend who will always be cheering for you.",
+          "Now there's one last page waiting for you."
+        ],
+        signature: null,
+        isFinalLetter: true
+      }
+    ];
+
+    const screenEnvelope = document.getElementById("screen-envelope");
+    const screenLetters = document.getElementById("screen-letters");
+    const screenFinal = document.getElementById("screen-final");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const cardsGrid = document.getElementById("cardsGrid");
+
+    const letterModal = document.getElementById("letterModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalEyebrow = document.getElementById("modalEyebrow");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPhotoContainer = document.getElementById("modalPhotoContainer");
+    const modalBody = document.getElementById("modalBody");
+    const tulipGarden = document.getElementById("tulipGarden");
+    const readAgainBtn = document.getElementById("readAgainBtn");
+
+    const readLetters = new Set();
+
+    function switchScreen(targetScreen) {
+      [screenEnvelope, screenLetters, screenFinal].forEach(s => s.classList.remove("active"));
+      targetScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (targetScreen === screenFinal) {
+        tulipGarden.classList.add("visible");
+      } else {
+        tulipGarden.classList.remove("visible");
+      }
+    }
+
+    // Envelope click animation -> transition to cards
+    envelopeBtn.addEventListener("click", () => {
+      if (envelopeBtn.classList.contains("open")) return;
+      envelopeBtn.classList.add("open");
+      setTimeout(() => {
+        switchScreen(screenLetters);
+      }, 950);
+    });
+
+    // Render Letter Cards
+    function renderCards() {
+      cardsGrid.innerHTML = "";
+      lettersData.forEach(letter => {
+        const card = document.createElement("div");
+        card.className = "letter-card" + (readLetters.has(letter.id) ? " read" : "");
+        card.innerHTML = `
+          <div class="tape"></div>
+          <span class="card-read-badge">✓</span>
+          <div>
+            <div class="card-number">${letter.eyebrow}</div>
+            <div class="card-icon">${letter.icon}</div>
+          </div>
+          <div>
+            <div class="card-title">${letter.title}</div>
+            <div class="card-desc">${letter.cardDesc}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openLetter(letter));
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Open Letter Modal
+    function openLetter(letter) {
+      readLetters.add(letter.id);
+      renderCards();
+
+      modalEyebrow.textContent = letter.eyebrow;
+      modalTitle.textContent = letter.title;
+
+      // Photo frame if present
+      if (letter.image) {
+        modalPhotoContainer.innerHTML = `
+          <div class="memory-photo-frame">
+            <img
+              class="memory-photo"
+              src="${letter.image}"
+              alt="${letter.title}"
+              onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80'"
+            />
+            ${letter.caption ? `<div class="memory-caption">${letter.caption}</div>` : ""}
+          </div>
+        `;
+      } else {
+        modalPhotoContainer.innerHTML = "";
+      }
+
+      // Paragraphs & Signature
+      let bodyHTML = letter.paragraphs.map(p => `<p>${p}</p>`).join("");
+      if (letter.signature) {
+        bodyHTML += `<div class="modal-signature">${letter.signature}</div>`;
+      }
+
+      // Final button on Letter 05
+      if (letter.isFinalLetter) {
+        bodyHTML += `
+          <div class="final-cta-wrap">
+            <span class="final-cta-note">Turn the page ♡</span>
+            <button class="btn-rose" id="openFinalPageBtn">Open The Final Page</button>
+          </div>
+        `;
+      }
+
+      modalBody.innerHTML = bodyHTML;
+      letterModal.classList.add("open");
+      document.querySelector(".modal-paper").scrollTop = 0;
+
+      if (letter.isFinalLetter) {
+        document.getElementById("openFinalPageBtn").addEventListener("click", () => {
+          closeModal();
+          setTimeout(() => switchScreen(screenFinal), 280);
+        });
+      }
+    }
+
+    function closeModal() {
+      letterModal.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && letterModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    // Reset experience on "Read It Again"
+    readAgainBtn.addEventListener("click", () => {
+      envelopeBtn.classList.remove("open");
+      switchScreen(screenEnvelope);
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

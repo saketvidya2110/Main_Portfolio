@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Lamp Login Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #0b0c10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 550px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    /* ================= LAMP STYLING ================= */
+    .lamp-container {
+      position: relative;
+      width: 250px;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lamp {
+      position: relative;
+      width: 180px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lamp-top {
+      width: 20px;
+      height: 12px;
+      background: #2a2a2a;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .lamp-shade {
+      width: 160px;
+      height: 100px;
+      background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+      border-radius: 80px 80px 10px 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .lamp-stem {
+      width: 10px;
+      height: 220px;
+      background: linear-gradient(to right, #444, #222, #444);
+      z-index: 1;
+    }
+
+    .lamp-base {
+      width: 140px;
+      height: 20px;
+      background: linear-gradient(to right, #333, #111, #333);
+      border-radius: 50px 50px 0 0;
+      position: absolute;
+      bottom: 0;
+    }
+
+    /* Light Cone Glow Effect */
+    .lamp-light {
+      position: absolute;
+      top: 100px;
+      width: 0;
+      height: 0;
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-bottom: 380px solid rgba(255, 240, 180, 0.25);
+      filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Pull String Switch */
+    .lamp-string {
+      position: absolute;
+      top: 100px;
+      right: 40px;
+      width: 20px;
+      height: 90px;
+      cursor: pointer;
+      z-index: 3;
+      transition: transform 0.15s ease;
+    }
+
+    .string-line {
+      width: 2px;
+      height: 75px;
+      background: #888;
+      margin: 0 auto;
+    }
+
+    .string-knob {
+      width: 12px;
+      height: 12px;
+      background: #d4af37;
+      border-radius: 50%;
+      margin: 0 auto;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .lamp-string:active {
+      transform: translateY(15px);
+    }
+
+    /* Active State when Lamp Turned On */
+    body.light-on .lamp-light {
+      opacity: 1;
+    }
+
+    body.light-on .login-form {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+      box-shadow: 0 15px 35px rgba(255, 220, 120, 0.15), 0 0 15px rgba(255, 255, 255, 0.05);
+    }
+
+    /* ================= LOGIN FORM STYLING ================= */
+    .login-form {
+      width: 320px;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      color: #fff;
+      opacity: 0.15;
+      transform: translateY(10px);
+      transition: all 0.5s ease-in-out;
+      pointer-events: none;
+    }
+
+    .login-form h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: #aaa;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #fff;
+      outline: none;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #ffd700;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #e6c656, #b89628);
+      border: none;
+      border-radius: 8px;
+      color: #111;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #ffd700, #c5a028);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Lamp Section -->
+    <div class="lamp-container">
+      <div class="lamp">
+        <div class="lamp-top"></div>
+        <div class="lamp-base"></div>
+        <div class="lamp-stem"></div>
+        <div class="lamp-shade"></div>
+        <div class="lamp-light" id="lampLight"></div>
+        <!-- Pull Cord Switch -->
+        <div class="lamp-string" id="lampString">
+          <div class="string-line"></div>
+          <div class="string-knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Form Section -->
+    <form class="login-form" onsubmit="return false">
+      <h2>Welcome</h2>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter Password" required>
+      </div>
+
+      <button class="login-btn" type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <script>
+    const lampString = document.getElementById('lampString');
+    const body = document.body;
+
+    // Toggle lamp state on click
+    lampString.addEventListener('click', () => {
+      body.classList.toggle('light-on');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Digital Museum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #121511;
+      --bg-light: #FDFBF7;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E231C;
+      --text-muted: #6E756B;
+      --accent-orange: #EE6C4D;
+      --accent-yellow: #F4A261;
+      --accent-green: #2A9D8F;
+      --accent-pink: #E76F51;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.8s ease, color 0.8s ease;
+      overflow-x: hidden;
+    }
+
+    body.theme-light {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Screen Management */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.5s ease forward;
+      width: 100%;
+      margin: auto 0;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Room Badge */
+    .room-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: var(--accent-yellow);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #A0AAB0;
+      margin-bottom: 24px;
+    }
+
+    body.theme-light .subtitle {
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 30px;
+      border: none;
+      background: var(--accent-orange);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(238, 108, 77, 0.4);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(238, 108, 77, 0.5);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* SCREEN 1: Door Lock */
+    .door-wrapper {
+      position: relative;
+      width: 220px;
+      height: 280px;
+      background: #1C221A;
+      border-radius: 110px 110px 20px 20px;
+      border: 3px solid #2A3328;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0 30px;
+      cursor: pointer;
+    }
+
+    .door-knob {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 4px solid var(--accent-yellow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(244, 162, 97, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .door-knob-inner {
+      width: 24px;
+      height: 24px;
+      background-color: var(--accent-yellow);
+      border-radius: 50%;
+    }
+
+    .knock-indicator {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #333;
+    }
+
+    .dot.active {
+      background: var(--accent-yellow);
+    }
+
+    /* SCREEN 2: Friendship Band */
+    .band-display {
+      width: 100%;
+      height: 160px;
+      background: #FFF;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .band-svg {
+      width: 80%;
+      height: 60px;
+    }
+
+    /* SCREEN 3: Days Counter */
+    .stats-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 28px 20px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+      margin: 20px 0;
+      border: 1px solid #F0F0F0;
+    }
+
+    .counter-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #E63946;
+      line-height: 1;
+      margin: 10px 0;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      border-top: 1px solid #EEE;
+      padding-top: 16px;
+    }
+
+    .stat-box h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .stat-box p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* SCREEN 4: Scratch Gallery */
+    .canvas-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin: 20px auto;
+      border: 8px solid white;
+    }
+
+    .canvas-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    /* SCREEN 5: Puzzle Game */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      width: 280px;
+      height: 280px;
+      margin: 20px auto;
+      background: #DDD;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .puzzle-tile {
+      width: 100%;
+      height: 100%;
+      background-size: 272px 272px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .puzzle-tile.selected {
+      outline: 3px solid var(--accent-orange);
+      transform: scale(0.95);
+    }
+
+    /* SCREEN 6: Sealed Envelope */
+    .envelope-wrapper {
+      width: 240px;
+      height: 160px;
+      background: #8D5B4C;
+      border-radius: 12px;
+      margin: 40px auto;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .wax-seal {
+      width: 50px;
+      height: 50px;
+      background: #D62828;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .letter-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: left;
+      margin: 20px 0;
+    }
+
+    .letter-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2B2D42;
+    }
+
+    /* SCREEN 7: Promises Checklist & Canvas Signature */
+    .checklist {
+      text-align: left;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #CBD5E1;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .signature-area {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      margin: 15px 0;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    #sig-canvas {
+      width: 100%;
+      height: 100px;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      touch-action: none;
+    }
+
+    .stamp-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(0);
+      border: 4px solid #D62828;
+      color: #D62828;
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    .stamp-overlay.active {
+      transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+    }
+
+    /* Footer Branding */
+    .footer {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ROOM 0: DOOR LOCK -->
+    <div id="screen-0" class="screen active">
+      <div class="room-tag">Friendship Day</div>
+      <h1> Saket built you a <span>museum.</span></h1>
+      <p class="subtitle">Knock three times. That's the rule.</p>
+
+      <div class="door-wrapper" onclick="handleKnock()">
+        <div class="door-knob">
+          <div class="door-knob-inner"></div>
+        </div>
+      </div>
+
+      <div class="knock-indicator">
+        <div class="dot" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <div class="dot" id="dot-3"></div>
+      </div>
+    </div>
+
+    <!-- ROOM 1: ENTRANCE BAND -->
+    <div id="screen-1" class="screen">
+      <div class="room-tag">Room 1 • The Entrance</div>
+      <h1>First, your <span>friendship band.</span></h1>
+      <p class="subtitle">This one was made for you. Tap below to tie it on.</p>
+
+      <div class="band-display">
+        <svg class="band-svg" viewBox="0 0 300 40">
+          <path d="M 0 20 Q 75 0, 150 20 T 300 20" fill="none" stroke="#EE6C4D" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 0 20 Q 75 40, 150 20 T 300 20" fill="none" stroke="#F4A261" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <button class="btn" onclick="nextScreen(2, true)">Tie it on 🎀</button>
+    </div>
+
+    <!-- ROOM 2: COUNTER -->
+    <div id="screen-2" class="screen">
+      <div class="room-tag">Room 2 • Since August 2023</div>
+      <h1>We have been friends for</h1>
+      
+      <div class="stats-card">
+        <div class="counter-number" id="days-count">0</div>
+        <p style="font-weight:700; color:var(--text-dark);">DAYS</p>
+
+        <div class="counter-grid">
+          <div class="stat-box">
+            <h4>0</h4>
+            <p>Years</p>
+          </div>
+          <div class="stat-box">
+            <h4>52</h4>
+            <p>Weekends</p>
+          </div>
+          <div class="stat-box">
+            <h4>4</h4>
+            <p>Seasons</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="nextScreen(3)">See our photos →</button>
+    </div>
+
+    <!-- ROOM 3: SCRATCH GALLERY -->
+    <div id="screen-3" class="screen">
+      <div class="room-tag">Room 3 • The Gallery</div>
+      <h1>Our photos</h1>
+      <p class="subtitle">Rub your finger across to reveal it.</p>
+
+      <div class="canvas-container">
+        <!-- Cute vector illustration placeholder -->
+        <img src="C:\HTML\DSC_0403.JPG" alt="Memory">
+        <canvas id="scratch-canvas" class="scratch-canvas" width="280" height="280"></canvas>
+      </div>
+
+      <button class="btn" onclick="nextScreen(4)">Keep walking →</button>
+    </div>
+
+    <!-- ROOM 4: PUZZLE -->
+    <div id="screen-4" class="screen">
+      <div class="room-tag">Room 4 • The Restoration Desk</div>
+      <h1>This photo fell <span>apart.</span></h1>
+      <p class="subtitle">Tap two pieces to swap them back in order.</p>
+
+      <div class="puzzle-grid" id="puzzle-board"></div>
+
+      <button class="btn" id="puzzle-btn" disabled onclick="nextScreen(5)">Next Room →</button>
+    </div>
+
+    <!-- ROOM 5: READING ROOM -->
+    <div id="screen-5" class="screen">
+      <div class="room-tag">Room 5 • The Reading Room</div>
+      <h1>A letter, sealed just for <span>you.</span></h1>
+
+      <div id="envelope" class="envelope-wrapper" onclick="openLetter()">
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div id="letter-content" class="letter-card" style="display:none;">
+        <p>"I don't say it enough, but having you in my life is one of my greatest blessings. 
+          You make everything better just by being you."</p>
+        <p style="text-align:right; margin-top:15px; font-weight:bold;">— Saket</p>
+      </div>
+
+      <button class="btn" id="letter-btn" style="display:none;" onclick="nextScreen(6)">One last room →</button>
+    </div>
+
+    <!-- ROOM 6: PROMISES & SIGNATURE -->
+    <div id="screen-6" class="screen">
+      <div class="room-tag">Room 6 • The Promises</div>
+      <h1>Tick each promise, then <span>sign.</span></h1>
+
+      <div class="checklist">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <span>Reply to texts within a reasonable time.</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <span>Show up when it matters, without asking.</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box">✓</div>
+          <span>Keep every secret, forever.</span>
+        </div>
+      </div>
+
+      <div class="signature-area">
+        <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">SIGN HERE WITH YOUR FINGER</p>
+        <canvas id="sig-canvas"></canvas>
+        <div class="stamp-overlay" id="stamp">RENEWED</div>
+      </div>
+
+      <button class="btn" id="finish-btn" disabled onclick="finishExperience()">Renew Friendship 💖</button>
+    </div>
+
+    <div class="footer">Made with ❤️ • OurMoments</div>
+  </div>
+
+  <script>
+    let currentScreen = 0;
+    let knocks = 0;
+
+    // --- SCREEN 0: KNOCK LOGIC ---
+    function handleKnock() {
+      if (knocks < 3) {
+        knocks++;
+        document.getElementById(`dot-${knocks}`).classList.add('active');
+        
+        // Slight scale bounce
+        const knob = document.querySelector('.door-knob');
+        knob.style.transform = 'scale(0.9)';
+        setTimeout(() => knob.style.transform = 'scale(1)', 150);
+
+        if (knocks === 3) {
+          setTimeout(() => nextScreen(1), 500);
+        }
+      }
+    }
+
+    // --- SCREEN TRANSITION & THEME SWITCH ---
+    function nextScreen(screenIdx, switchTheme = false) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${screenIdx}`).classList.add('active');
+      currentScreen = screenIdx;
+
+      if (switchTheme) {
+        document.body.classList.add('theme-light');
+      }
+
+      // Initialize screen specifics
+      if (screenIdx === 2) animateCounter();
+      if (screenIdx === 3) initScratchCanvas();
+      if (screenIdx === 4) initPuzzle();
+      if (screenIdx === 6) initSignatureCanvas();
+    }
+
+    // --- SCREEN 2: COUNTER ANIMATION ---
+    function animateCounter() {
+      let count = 0;
+      const target = 365;
+      const el = document.getElementById('days-count');
+      const interval = setInterval(() => {
+        count += 5;
+        if (count >= target) {
+          count = target;
+          clearInterval(interval);
+        }
+        el.innerText = count;
+      }, 15);
+    }
+
+    // --- SCREEN 3: SCRATCH CANVAS ---
+    function initScratchCanvas() {
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#C5A059'; // Gold texture cover
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let isDrawing = false;
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX || e.touches[0].clientX) - rect.left;
+        const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.addEventListener('mousedown', () => isDrawing = true);
+      canvas.addEventListener('mouseup', () => isDrawing = false);
+      canvas.addEventListener('mousemove', scratch);
+
+      canvas.addEventListener('touchstart', () => isDrawing = true);
+      canvas.addEventListener('touchend', () => isDrawing = false);
+      canvas.addEventListener('touchmove', scratch);
+    }
+
+    // --- SCREEN 4: SWAP PUZZLE ---
+    let puzzleOrder = [2, 0, 3, 5, 1, 4]; // Scrambled indices
+    let selectedTile = null;
+    const imgUrl = 'https://picsum.photos/id/1025/300/300'; // High-res placeholder
+
+    function initPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      board.innerHTML = '';
+      puzzleOrder.forEach((pos, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile';
+        tile.style.backgroundImage = `url(${imgUrl})`;
+        
+        // Map 3x2 grid positions
+        const col = pos % 3;
+        const row = Math.floor(pos / 3);
+        tile.style.backgroundPosition = `-${col * 90}px -${row * 135}px`;
+        
+        tile.onclick = () => onTileClick(idx);
+        board.appendChild(tile);
+      });
+    }
+
+    function onTileClick(idx) {
+      const board = document.getElementById('puzzle-board');
+      const tiles = board.children;
+
+      if (selectedTile === null) {
+        selectedTile = idx;
+        tiles[idx].classList.add('selected');
+      } else {
+        // Swap array items
+        let temp = puzzleOrder[selectedTile];
+        puzzleOrder[selectedTile] = puzzleOrder[idx];
+        puzzleOrder[idx] = temp;
+
+        tiles[selectedTile].classList.remove('selected');
+        selectedTile = null;
+
+        initPuzzle(); // Redraw
+        checkPuzzleSolved();
+      }
+    }
+
+    function checkPuzzleSolved() {
+      const isSolved = puzzleOrder.every((val, index) => val === index);
+      if (isSolved) {
+        document.getElementById('puzzle-btn').disabled = false;
+      }
+    }
+
+    // --- SCREEN 5: ENVELOPE OPEN ---
+    function openLetter() {
+      document.getElementById('envelope').style.display = 'none';
+      document.getElementById('letter-content').style.display = 'block';
+      document.getElementById('letter-btn').style.display = 'flex';
+    }
+
+    // --- SCREEN 6: CHECKLIST & SIGNATURE ---
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      validateForm();
+    }
+
+    function initSignatureCanvas() {
+      const canvas = document.getElementById('sig-canvas');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      // Set canvas internal resolution
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      ctx.strokeStyle = '#1E231C';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+
+      function startDraw(e) {
+        drawing = true;
+        ctx.beginPath();
+        const pos = getPos(e);
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function draw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        validateForm();
+      }
+
+      function stopDraw() {
+        drawing = false;
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', startDraw);
+      canvas.addEventListener('touchmove', draw);
+      canvas.addEventListener('touchend', stopDraw);
+    }
+
+    function validateForm() {
+      const allChecked = document.querySelectorAll('.check-item.checked').length === 3;
+      if (allChecked) {
+        document.getElementById('finish-btn').disabled = false;
+      }
+    }
+
+    function finishExperience() {
+      document.getElementById('stamp').classList.add('active');
+      setTimeout(() => {
+        alert("Moments renewed! ❤️");
+      }, 600);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Antra ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&
+  family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    :root {
+      --bg-dark: #12001b;
+      --bg-card: rgba(35, 12, 45, 0.7);
+      --purple-glow: #6b1180;
+      --accent-gold: #ffd700;
+      --pink-primary: #ff4d8d;
+      --pink-soft: #ff80ab;
+      --text-light: #f3e5f5;
+      --text-muted: #ce93d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Particles Background */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 20%, #2a0833 0%, var(--bg-dark) 80%);
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.4);
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-30px) scale(1.3); opacity: 0.8; }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--accent-gold);
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: -15px;
+      margin-bottom: 25px;
+    }
+
+    .card-base {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    /* --- HERO HEADER --- */
+    .hero-header {
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .profile-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 0 25px rgba(255, 77, 141, 0.5);
+      object-fit: cover;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: #fff;
+      text-shadow: 0 0 15px var(--pink-primary);
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--accent-gold);
+      margin-top: 5px;
+    }
+
+    .hero-body {
+      max-width: 650px;
+      margin: 20px auto 0;
+      line-height: 1.7;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    /* --- ENVELOPE / INTRO MODAL --- */
+    .envelope-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg-dark);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background: #e91e63;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(233, 30, 99, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      width: 0; height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 100px solid #c2185b;
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-icon {
+      font-size: 40px;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .envelope-text {
+      margin-top: 30px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--accent-gold);
+    }
+
+    .envelope-subtext {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* --- CALENDAR --- */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .cal-header {
+      font-weight: 600;
+      color: var(--accent-gold);
+      padding-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .cal-day {
+      padding: 10px 0;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .cal-day.special {
+      background: var(--pink-primary);
+      color: #fff;
+      font-weight: bold;
+      position: relative;
+      box-shadow: 0 0 12px var(--pink-primary);
+    }
+
+    .cal-day.special::after {
+      content: '❤️';
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      font-size: 10px;
+    }
+
+    /* --- CAROUSEL / REASON CARDS --- */
+    .carousel-container {
+      position: relative;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote-card {
+      text-align: center;
+      padding: 20px;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent-gold);
+    }
+
+    /* --- PHOTO GALLERY --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 25px 12px;
+      border-radius: 8px;
+      color: #333;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid:hover {
+      transform: scale(1.05) rotate(0deg);
+      z-index: 5;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4rem;
+      color: #333;
+    }
+
+    /* --- STATS GRID --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* --- REASONS GRID --- */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .reason-icon {
+      font-size: 1.5rem;
+      background: rgba(255, 77, 141, 0.15);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .reason-text {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* --- TAG CLOUD --- */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .tag-pill {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: var(--accent-gold);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* --- TIMELINE --- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    .timeline-item {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--pink-primary);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .timeline-title {
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* --- PROMISES FLIP CARDS --- */
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .promise-card {
+      height: 150px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .promise-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .promise-card.flipped .promise-inner {
+      transform: rotateY(180deg);
+    }
+
+    .promise-front, .promise-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+
+    .promise-front {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .promise-back {
+      background: var(--purple-glow);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    /* --- LETTER MODAL / TRIGGER --- */
+    .letter-trigger {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .letter-trigger:hover {
+      background: rgba(255, 215, 0, 0.08);
+    }
+
+    /* --- CAKE & CANDLE SECTION --- */
+    .cake-section {
+      text-align: center;
+    }
+
+    .cake-container {
+      margin: 30px auto 20px;
+      width: 200px;
+      position: relative;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, var(--pink-primary), #c2185b);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: scale(1.05);
+    }
+
+    /* --- LIGHTBOX LETTER --- */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lightbox-content {
+      background: #230c2d;
+      border: 1px solid var(--accent-gold);
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 30px;
+      position: relative;
+      color: var(--text-light);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2.8rem; }
+      .section-title { font-size: 2.2rem; }
+      .calendar-grid { gap: 5px; }
+      .cal-day { padding: 6px 0; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particles Background -->
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- ENVELOPE OVERLAY / INTRO -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope-wrapper" onclick="openEnvelope()">
+      <div class="envelope-flap" id="envelopeFlap"></div>
+      <div class="envelope-icon">💌</div>
+    </div>
+    <div class="envelope-text">A Special Surprise for Antra✨</div>
+    <div class="envelope-subtext">Tap the envelope</div>
+  </div>
+
+  <div class="container">
+
+    <!-- 1. HERO HEADER SECTION -->
+    <header class="hero-header card-base">
+      <img src="C:\HTML\IMG-20260905-WA0024.jpg" alt="Antra" class="profile-avatar">
+      <h1 class="hero-title">Happy Birthday Antra! 🎂</h1>
+      <div class="hero-sub">To the most beautiful girl in my world 💕</div>
+      <p class="hero-body">
+        Today is all about celebrating YOU — the love of my life, the reason for my smile, and the most amazing Bestfriend anyone could ever ask for. You make my world magical ✨
+      </p>
+      <div class="date-badge">
+        📅 23rd October 2026 🎈
+      </div>
+    </header>
+
+    <!-- 2. CALENDAR SECTION -->
+    <section class="card-base">
+      <h2 class="section-title">The Special Day 💕</h2>
+      <div class="section-subtitle">October 2026</div>
+      <div class="calendar-grid">
+        <div class="cal-header">Sun</div>
+        <div class="cal-header">Mon</div>
+        <div class="cal-header">Tue</div>
+        <div class="cal-header">Wed</div>
+        <div class="cal-header">Thu</div>
+        <div class="cal-header">Fri</div>
+        <div class="cal-header">Sat</div>
+        
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+        <div class="cal-day">5</div>
+        <div class="cal-day">6</div>
+        <div class="cal-day">7</div>
+        <div class="cal-day">8</div>
+        <div class="cal-day">9</div>
+        <div class="cal-day">10</div>
+        <div class="cal-day">11</div>
+        <div class="cal-day">12</div>
+        <div class="cal-day">13</div>
+        <div class="cal-day">14</div>
+        <div class="cal-day">15</div>
+        <div class="cal-day">16</div>
+        <div class="cal-day">17</div>
+        <div class="cal-day">18</div>
+        <div class="cal-day">19</div>
+        <div class="cal-day">20</div>
+        <div class="cal-day">21</div>
+        <div class="cal-day">22</div>
+        <div class="cal-day special">23</div>
+        <div class="cal-day">24</div>
+        <div class="cal-day">25</div>
+        <div class="cal-day">26</div>
+        <div class="cal-day">27</div>
+        <div class="cal-day">28</div>
+        <div class="cal-day">29</div>
+        <div class="cal-day">30</div>
+        <div class="cal-day">31</div>
+      </div>
+    </section>
+
+    <!-- 3. WORDS FROM THE HEART (CAROUSEL) -->
+    <section class="card-base">
+      <h2 class="section-title">Words from the Heart 💕</h2>
+      <div class="carousel-container">
+        <div class="quote-card" id="quoteDisplay">
+          🌷<br>
+          "If I had to choose between breathing and loving you, I'd use my last breath to say I love you, Antra."
+        </div>
+      </div>
+      <div class="carousel-dots">
+        <div class="dot active" onclick="setQuote(0)"></div>
+        <div class="dot" onclick="setQuote(1)"></div>
+        <div class="dot" onclick="setQuote(2)"></div>
+      </div>
+    </section>
+
+    <!-- 4. PHOTO GALLERY -->
+    <section class="card-base">
+      <h2 class="section-title">Beautiful Moments 📁</h2>
+      <div class="gallery-grid">
+        <div class="polaroid">
+          <img src="C:\HTML\IMG-20260905-WA0023.jpg" alt="Moment 1">
+          <div class="polaroid-caption">Most gorgeous smile ❤️</div>
+        </div>
+        <div class="polaroid">
+          <img src="C:\HTML\IMG-20260905-WA0025.jpg" alt="Moment 2">
+          <div class="polaroid-caption">Blessing me always 💫</div>
+        </div>
+        <div class="polaroid">
+          <img src="C:\HTML\IMG-20260905-WA0020.jpg" alt="Moment 3">
+          <div class="polaroid-caption">My queen 👑</div>
+        </div>
+        <div class="polaroid">
+          <img src="C:\HTML\IMG-20260905-WA0021.jpg" alt="Moment 4">
+          <div class="polaroid-caption">Pure perfection ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STATS COUNTER -->
+    <section class="card-base">
+      <h2 class="section-title">Our Love in Numbers 💕</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">❤️</div>
+          <div class="stat-value">804+</div>
+          <div class="stat-label">Reasons to Love You</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌙</div>
+          <div class="stat-value">198+</div>
+          <div class="stat-label">Late Night Calls</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🤩</div>
+          <div class="stat-value">804+</div>
+          <div class="stat-label">Times You Made Me Smile</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🥰</div>
+          <div class="stat-value">293</div>
+          <div class="stat-label">Days of Loving You</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY I'M CRAZY ABOUT YOU -->
+    <section class="card-base">
+      <h2 class="section-title">Why I'm Crazy About You 🐻</h2>
+      <div class="reasons-grid">
+        <div class="reason-item">
+          <div class="reason-icon">💖</div>
+          <div class="reason-text">Your smile makes my heart skip a beat every single time</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🌸</div>
+          <div class="reason-text">The way you blush when I say something sweet</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🗣️</div>
+          <div class="reason-text">Your voice — I could listen to you talk forever</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">✨</div>
+          <div class="reason-text">How you make even ordinary moments feel magical</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🫂</div>
+          <div class="reason-text">The way you care for me when nobody else does</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🦋</div>
+          <div class="reason-text">Those butterflies I still get when I see your name on my phone</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">🌙</div>
+          <div class="reason-text">Our late night talks that make me fall deeper for you</div>
+        </div>
+        <div class="reason-item">
+          <div class="reason-icon">💎</div>
+          <div class="reason-text">Your beauty — inside and out — takes my breath away</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TAG CLOUD -->
+    <section class="card-base">
+      <h2 class="section-title">What Makes You Irresistible 💕</h2>
+      <div class="tags-container">
+        <span class="tag-pill">✨ Gorgeous</span>
+        <span class="tag-pill">💕 Loving</span>
+        <span class="tag-pill">🌸 Mesmerizing</span>
+        <span class="tag-pill">👑 Irresistible</span>
+        <span class="tag-pill">🦋 Dreamy</span>
+        <span class="tag-pill">💖 Precious</span>
+        <span class="tag-pill">🔥 Hot</span>
+        <span class="tag-pill">🌺 Enchanting</span>
+        <span class="tag-pill">🥰 Adorable</span>
+        <span class="tag-pill">✨ My Queen</span>
+        <span class="tag-pill">💖 Kissable</span>
+        <span class="tag-pill">✨ Magical</span>
+      </div>
+    </section>
+
+    <!-- 8. OUR LOVE STORY -->
+    <section class="card-base">
+      <h2 class="section-title">Our Love Story 💕</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">First Conversations</div>
+          <div class="timeline-desc">We started talking, and every conversation felt like magic. 
+            I fell for your texts, state of my photo like we were already being me.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Butterflies Everywhere</div>
+          <div class="timeline-desc">Every time you laughed, I fell a little more in love — butterflies, 
+            I knew I was falling for you, and I didn't want to stop.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Falling in Love</div>
+          <div class="timeline-desc">It wasn't sudden, it was slow, beautiful, and inevitable. 
+            You became the first person I wanted to talk to every morning and the last before I slept.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">Us — Official</div>
+          <div class="timeline-desc">The day I declared you was the happiest day of my life.
+             My heart, my life, my everything, You became US. And it felt like the world finally made sense.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GIFT BOX -->
+    <section class="card-base text-center" style="text-align: center;">
+      <h2 class="section-title">A Gift for You 🎁</h2>
+      <div class="section-subtitle">Tap the gift box to unwrap your surprise! 💕</div>
+      <div style="font-size: 80px; cursor: pointer; margin: 20px 0;" onclick="toggleGiftMsg()">🎁</div>
+      <div id="giftMsg" style="display: none; background: rgba(255,255,255,0.05);
+       padding: 20px; border-radius: 12px; border: 1px solid var(--accent-gold);">
+        My gift to you is my heart — it's always been yours. I promise to love you, 
+        protect you, and make you smile every single day. You're my forever, Antra. I love you.
+      </div>
+    </section>
+
+    <!-- 10. PROMISES GRID -->
+    <section class="card-base">
+      <h2 class="section-title">My Promises to You 💍</h2>
+      <div class="section-subtitle">Tap each card to see my promise 💕</div>
+      <div class="promises-grid">
+        <div class="promise-card" onclick="this.classList.toggle('flipped')">
+          <div class="promise-inner">
+            <div class="promise-front">🛡️<br><br>Protection</div>
+            <div class="promise-back">I promise to always protect your heart, your peace, your mind, and your happiness. 
+              You'll always feel safe with me.</div>
+          </div>
+        </div>
+        <div class="promise-card" onclick="this.classList.toggle('flipped')">
+          <div class="promise-inner">
+            <div class="promise-front">😊<br><br>Happiness</div>
+            <div class="promise-back">I promise to make you smile every day — even on your worst days. 
+              Your happiness is my priority.</div>
+          </div>
+        </div>
+        <div class="promise-card" onclick="this.classList.toggle('flipped')">
+          <div class="promise-inner">
+            <div class="promise-front">🤝<br><br>Loyalty</div>
+            <div class="promise-back">I promise to be loyal to you always. My eyes, my heart,
+               my soul — they're all yours. Only yours.</div>
+          </div>
+        </div>
+        <div class="promise-card" onclick="this.classList.toggle('flipped')">
+          <div class="promise-inner">
+            <div class="promise-front">🔥<br><br>Passion</div>
+            <div class="promise-back">I promise to love you today, tomorrow, and for every single day after that.
+               Forever and always.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. LETTER TRIGGER -->
+    <section class="card-base">
+      <h2 class="section-title">A Letter for You... ✉️</h2>
+      <div class="letter-trigger" onclick="openLetter()">
+        📩 A Personal Letter<br>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">A thread that you alone share. This is only for you. 
+          Tap to open the letter 💌</span>
+      </div>
+    </section>
+
+    <!-- 12. MAKE A WISH (CAKE) -->
+    <section class="card-base cake-section">
+      <h2 class="section-title">Make a Wish! 🎂</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Close your eyes, take a deep breath, and make a wish...
+        <br>Because you deserve every beautiful thing in this world, Antra! ✨</p>
+      
+      <div class="cake-container">
+        <!-- SVG Cake Representation -->
+        <svg class="cake-svg" viewBox="0 0 200 200">
+          <rect x="40" y="120" width="120" height="50" rx="8" fill="#e91e63"/>
+          <rect x="55" y="80" width="90" height="40" rx="6" fill="#f48fb1"/>
+          <!-- Candles -->
+          <rect x="70" y="55" width="6" height="25" fill="#fff"/>
+          <rect x="100" y="55" width="6" height="25" fill="#fff"/>
+          <rect x="130" y="55" width="6" height="25" fill="#fff"/>
+          <!-- Flames -->
+          <circle id="flame1" cx="73" cy="50" r="5" fill="#ffd700"/>
+          <circle id="flame2" cx="103" cy="50" r="5" fill="#ffd700"/>
+          <circle id="flame3" cx="133" cy="50" r="5" fill="#ffd700"/>
+        </svg>
+      </div>
+
+      <button class="btn-action" onclick="blowCandles()">✨ Blow the Candles! ✨</button>
+      <div id="wishMessage" style="display: none; margin-top: 20px; font-family: 'Great Vibes', cursive; 
+      font-size: 2.2rem; color: var(--accent-gold);">
+        May all your wishes come true! <br> Happy Birthday Antra! 🎂
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LIGHTBOX / LETTER POPUP -->
+  <div class="lightbox" id="letterLightbox">
+    <div class="lightbox-content">
+      <span class="lightbox-close" onclick="closeLetter()">&times;</span>
+      <p>Dear Antra 💕,</p><br>
+      <p>I don't even know where to start. How do you tell someone that they mean the whole world to you? 
+        I guess I'll just try.</p><br>
+      <p>You are the most beautiful thing that has ever happened to me. Not just beautiful on the outside — though my god,
+        you're stunning — but beautiful in the way you love, the way you care, 
+        the way you make everything around you feel warm and safe.</p><br>
+      <p>Every day with you feels like a dream. I wake up grateful that you're mine, 
+        and I go to sleep thinking about your smile. You've turned my ordinary life into something magical, 
+        and I can never thank you enough for that.</p><br>
+      <p>Forever & Always Yours 💕</p>
+    </div>
+  </div>
+
+  <script>
+    // Create Background Particles
+    const particlesContainer = id('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 5 + 2;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      particlesContainer.appendChild(p);
+    }
+
+    function id(str) { return document.getElementById(str); }
+
+    // Open Envelope
+    function openEnvelope() {
+      id('envelopeFlap').style.transform = 'rotateX(180deg)';
+      setTimeout(() => {
+        id('envelopeOverlay').style.opacity = '0';
+        id('envelopeOverlay').style.visibility = 'hidden';
+      }, 600);
+    }
+
+    // Carousel Quotes
+    const quotes = [
+      '🌷<br>"If I had to choose between breathing and loving you, I\'d use my last breath to say I love you, Antra."',
+      '🌹<br>"Falling in love with you was the most effortless thing I\'ve ever done. Staying in love with you? Even easier."',
+      '🌸<br>"You are my today and all of my tomorrows."'
+    ];
+    function setQuote(index) {
+      id('quoteDisplay').innerHTML = quotes[index];
+      const dots = document.querySelectorAll('.carousel-dots .dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    // Gift Message Toggle
+    function toggleGiftMsg() {
+      const msg = id('giftMsg');
+      msg.style.display = msg.style.display === 'none' ? 'block' : 'none';
+      if(msg.style.display === 'block') {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+      }
+    }
+
+    // Letter Lightbox
+    function openLetter() { id('letterLightbox').style.display = 'flex'; }
+    function closeLetter() { id('letterLightbox').style.display = 'none'; }
+
+    // Candle Blowing Action
+    function blowCandles() {
+      id('flame1').style.display = 'none';
+      id('flame2').style.display = 'none';
+      id('flame3').style.display = 'none';
+      id('wishMessage').style.display = 'block';
+
+      // Confetti Explosion
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+</body>
+</html>
